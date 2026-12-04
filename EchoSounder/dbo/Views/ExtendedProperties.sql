@@ -1,288 +1,288 @@
-﻿CREATE VIEW EchoSounder.ExtendedProperties AS 
- SELECT CAST(e.class_desc AS nvarchar(60)) COLLATE DATABASE_DEFAULT ClassName,
+﻿create view EchoSounder.ExtendedProperties as 
+ select cast(e.class_desc AS nvarchar(60)) collate DATABASE_DEFAULT ClassName,
         e.class                                                     ClassId,
-        CAST(NULL AS sysname)                                       SchemaName,
-        CAST(NULL AS Int)                                           SchemaId,
-        CAST(DB_NAME() AS sysname) COLLATE DATABASE_DEFAULT         MajorName,
-        CAST(DB_ID() AS INT)                                        MajorId,
-        CAST(NULL AS sysname)                                       MinorName,
+        cast(null as sysname)                                       SchemaName,
+        cast(null AS int)                                           SchemaId,
+        cast(DB_NAME() AS sysname) collate DATABASE_DEFAULT         MajorName,
+        cast(DB_ID() AS int)                                        MajorId,
+        cast(null AS sysname)                                       MinorName,
         e.minor_id                                                  MinorId,                                                       
-        e.name COLLATE DATABASE_DEFAULT                             PropertyName,
+        e.name collate DATABASE_DEFAULT                             PropertyName,
         e.value                                                     PropertyValue
-   FROM sys.extended_properties e
-  WHERE e.class = 0
+   from sys.extended_properties e
+  where e.class = 0
 
-  UNION ALL -- 1: objects
+  union all -- 1: objects
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT,
+ select e.class_desc collate DATABASE_DEFAULT,
         e.class,
-        SCHEMA_NAME(o.schema_id) COLLATE DATABASE_DEFAULT,
+        SCHEMA_NAME(o.schema_id) collate DATABASE_DEFAULT,
         o.schema_id,
-        o.name COLLATE DATABASE_DEFAULT, 
+        o.name collate DATABASE_DEFAULT, 
         o.object_id,
-        NULL,
-        0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        cast(null AS sysname),
+        cast(0 AS int),
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.objects o ON e.class = 1 AND e.minor_id = 0 AND o.object_id = e.major_id
+   from sys.extended_properties e
+   join sys.objects o on e.class = 1 AND e.minor_id = 0 AND o.object_id = e.major_id
 
-  UNION ALL -- 1: columns
+  union all -- 1: columns
 
- SELECT 'COLUMN' COLLATE DATABASE_DEFAULT,
+ select 'COLUMN' collate DATABASE_DEFAULT,
         e.class,
-        SCHEMA_NAME(o.schema_id) COLLATE DATABASE_DEFAULT,
+        SCHEMA_NAME(o.schema_id) collate DATABASE_DEFAULT,
         o.schema_id,
-        o.name COLLATE DATABASE_DEFAULT,
+        o.name collate DATABASE_DEFAULT,
         o.object_id,
-        c.name COLLATE DATABASE_DEFAULT,
+        c.name collate DATABASE_DEFAULT,
         c.column_id,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.objects o ON e.class = 1 AND e.minor_id > 0 AND o.object_id = e.major_id
-   JOIN sys.columns c ON c.object_id = e.major_id AND c.column_id = e.minor_id
+   from sys.extended_properties e
+   join sys.objects o on e.class = 1 AND e.minor_id > 0 AND o.object_id = e.major_id
+   join sys.columns c on c.object_id = e.major_id AND c.column_id = e.minor_id
 
-  UNION ALL -- 2: parameters
+  union all -- 2: parameters
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT,
+ select e.class_desc collate DATABASE_DEFAULT,
         e.class,
-        SCHEMA_NAME(o.schema_id) COLLATE DATABASE_DEFAULT,
+        SCHEMA_NAME(o.schema_id) collate DATABASE_DEFAULT,
         o.schema_id,
-        o.name COLLATE DATABASE_DEFAULT,
+        o.name collate DATABASE_DEFAULT,
         o.object_id,
-        p.name COLLATE DATABASE_DEFAULT,
+        p.name collate DATABASE_DEFAULT,
         p.parameter_id,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.objects o ON e.class = 2 AND o.object_id = e.major_id
-   JOIN sys.parameters p ON p.object_id = e.major_id AND p.parameter_id = e.minor_id
+   from sys.extended_properties e
+   join sys.objects o on e.class = 2 AND o.object_id = e.major_id
+   join sys.parameters p on p.object_id = e.major_id AND p.parameter_id = e.minor_id
 
-  UNION ALL -- 3: schemas
+  union all -- 3: schemas
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        s.name COLLATE DATABASE_DEFAULT,
+        s.name collate DATABASE_DEFAULT,
         s.schema_id,
-        s.name COLLATE DATABASE_DEFAULT, 
+        s.name collate DATABASE_DEFAULT, 
         s.schema_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.schemas s ON e.class = 3 AND s.schema_id = e.major_id
+   from sys.extended_properties e
+   join sys.schemas s on e.class = 3 AND s.schema_id = e.major_id
 
-  UNION ALL -- 4: database principals
+  union all -- 4: database principals
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        p.name COLLATE DATABASE_DEFAULT, 
+        p.name collate DATABASE_DEFAULT, 
         p.principal_id, 
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.database_principals p ON e.class = 4 AND p.principal_id = e.major_id
+   from sys.extended_properties e
+   join sys.database_principals p on e.class = 4 AND p.principal_id = e.major_id
 
-  UNION ALL -- 5: assemblies
+  union all -- 5: assemblies
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        a.name COLLATE DATABASE_DEFAULT, 
+        a.name collate DATABASE_DEFAULT, 
         a.assembly_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.assemblies a ON e.class = 5 AND a.assembly_id = e.major_id
+   from sys.extended_properties e
+   join sys.assemblies a on e.class = 5 AND a.assembly_id = e.major_id
 
-  UNION ALL -- 6: types
+  union all -- 6: types
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT,
+ select e.class_desc collate DATABASE_DEFAULT,
         e.class,
-        SCHEMA_NAME(t.schema_id) COLLATE DATABASE_DEFAULT,
+        SCHEMA_NAME(t.schema_id) collate DATABASE_DEFAULT,
         t.schema_id,
-        t.name COLLATE DATABASE_DEFAULT, 
+        t.name collate DATABASE_DEFAULT, 
         t.system_type_id, -- <- ????
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.types t ON e.class = 6 AND t.user_type_id = e.major_id
+   from sys.extended_properties e
+   join sys.types t on e.class = 6 AND t.user_type_id = e.major_id
 
-  UNION ALL -- 7: indexes
+  union all -- 7: indexes
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT,
+ select e.class_desc collate DATABASE_DEFAULT,
         e.class,
-        SCHEMA_NAME(o.schema_id) COLLATE DATABASE_DEFAULT,
+        SCHEMA_NAME(o.schema_id) collate DATABASE_DEFAULT,
         o.schema_id,
-        o.name COLLATE DATABASE_DEFAULT,
+        o.name collate DATABASE_DEFAULT,
         o.object_id,
-        i.name COLLATE DATABASE_DEFAULT,
+        i.name collate DATABASE_DEFAULT,
         i.index_id,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.objects o ON e.class = 7 AND o.object_id = e.major_id
-   JOIN sys.indexes i ON i.object_id = e.major_id AND i.index_id = e.minor_id
+   from sys.extended_properties e
+   join sys.objects o on e.class = 7 AND o.object_id = e.major_id
+   join sys.indexes i on i.object_id = e.major_id AND i.index_id = e.minor_id
 
-  UNION ALL -- 8: XML schema collections
+  union all -- 8: XML schema collections
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT,
+ select e.class_desc collate DATABASE_DEFAULT,
         e.class,
-        SCHEMA_NAME(x.schema_id) COLLATE DATABASE_DEFAULT,
+        SCHEMA_NAME(x.schema_id) collate DATABASE_DEFAULT,
         x.schema_id,
-        x.name COLLATE DATABASE_DEFAULT,
+        x.name collate DATABASE_DEFAULT,
         x.xml_collection_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.xml_schema_collections x ON e.class = 8 AND x.xml_collection_id = e.major_id
+   from sys.extended_properties e
+   join sys.xml_schema_collections x on e.class = 8 AND x.xml_collection_id = e.major_id
 
-  UNION ALL -- 10: message types
+  union all -- 10: message types
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        m.name COLLATE DATABASE_DEFAULT, 
+        m.name collate DATABASE_DEFAULT, 
         m.message_type_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.service_message_types m ON e.class = 10 AND m.message_type_id = e.major_id
+   from sys.extended_properties e
+   join sys.service_message_types m on e.class = 10 AND m.message_type_id = e.major_id
 
-  UNION ALL -- 15: service contracts
+  union all -- 15: service contracts
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class, 
-        NULL,
+        null,
         0,
-        c.name COLLATE DATABASE_DEFAULT, 
+        c.name collate DATABASE_DEFAULT, 
         c.service_contract_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.service_contracts c ON e.class = 15 AND c.service_contract_id = e.major_id
+   from sys.extended_properties e
+   join sys.service_contracts c on e.class = 15 AND c.service_contract_id = e.major_id
 
-  UNION ALL -- 16: services
+  union all -- 16: services
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        s.name COLLATE DATABASE_DEFAULT, 
+        s.name collate DATABASE_DEFAULT, 
         s.service_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.services s ON e.class = 16 AND s.service_id = e.major_id
+   from sys.extended_properties e
+   join sys.services s on e.class = 16 AND s.service_id = e.major_id
 
-  UNION ALL -- 17: remote service bindings
+  union all -- 17: remote service bindings
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        r.name COLLATE DATABASE_DEFAULT, 
+        r.name collate DATABASE_DEFAULT, 
         r.remote_service_binding_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.remote_service_bindings r ON e.class = 17 AND r.remote_service_binding_id = e.major_id
+   from sys.extended_properties e
+   join sys.remote_service_bindings r on e.class = 17 AND r.remote_service_binding_id = e.major_id
 
-  UNION ALL -- 18: routes
+  union all -- 18: routes
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        r.name COLLATE DATABASE_DEFAULT, 
+        r.name collate DATABASE_DEFAULT, 
         r.route_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.routes r ON e.class = 18 AND r.route_id = e.major_id
+   from sys.extended_properties e
+   join sys.routes r on e.class = 18 AND r.route_id = e.major_id
 
-  UNION ALL -- 19: dataspaces
+  union all -- 19: dataspaces
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        d.name COLLATE DATABASE_DEFAULT, 
+        d.name collate DATABASE_DEFAULT, 
         d.data_space_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.data_spaces d ON e.class = 19 AND d.data_space_id = e.major_id
+   from sys.extended_properties e
+   join sys.data_spaces d on e.class = 19 AND d.data_space_id = e.major_id
 
-  UNION ALL -- 20: partition functions
+  union all -- 20: partition functions
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        f.name COLLATE DATABASE_DEFAULT, 
+        f.name collate DATABASE_DEFAULT, 
         f.function_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.partition_functions f ON e.class = 20 AND f.function_id = e.major_id
+   from sys.extended_properties e
+   join sys.partition_functions f on e.class = 20 AND f.function_id = e.major_id
 
-  UNION ALL -- 21: database files
+  union all -- 21: database files
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        f.name COLLATE DATABASE_DEFAULT, 
+        f.name collate DATABASE_DEFAULT, 
         f.file_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT, 
+        e.name collate DATABASE_DEFAULT, 
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.database_files f ON e.class = 21 AND f.file_id = e.major_id
+   from sys.extended_properties e
+   join sys.database_files f on e.class = 21 AND f.file_id = e.major_id
 
-  UNION ALL -- 22: partition schemes
+  union all -- 22: partition schemes
 
- SELECT e.class_desc COLLATE DATABASE_DEFAULT, 
+ select e.class_desc collate DATABASE_DEFAULT, 
         e.class,
-        NULL,
+        null,
         0,
-        s.name COLLATE DATABASE_DEFAULT, 
+        s.name collate DATABASE_DEFAULT, 
         s.data_space_id,
-        NULL,
+        null,
         0,
-        e.name COLLATE DATABASE_DEFAULT,  
+        e.name collate DATABASE_DEFAULT,  
         e.value
-   FROM sys.extended_properties e
-   JOIN sys.partition_schemes s ON e.class = 22 AND s.data_space_id = e.major_id;
+   from sys.extended_properties e
+   join sys.partition_schemes s on e.class = 22 AND s.data_space_id = e.major_id;
 
-
+  go

@@ -9,11 +9,12 @@ create view EchoSounder.StatisticsTables as
             cast(sum(ps.used_page_count) as BigInt) * 8192 [UsedBytes],
             cast((sum(ps.reserved_page_count) - sum(ps.used_page_count)) as BigInt) * 8192 [UnusedBytes]
        from sys.dm_db_partition_stats ps
-       join sys.tables t ON ps.object_id = t.object_id
-       join sys.schemas s ON t.schema_id = s.schema_id
+       join sys.tables t on ps.object_id = t.object_id
+       join sys.schemas s on t.schema_id = s.schema_id
       where t.is_ms_shipped = 0
    group by s.schema_id,
             t.object_id,
             s.name, 
             t.name;
 
+go

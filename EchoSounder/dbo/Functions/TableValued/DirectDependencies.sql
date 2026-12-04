@@ -1,7 +1,7 @@
 ﻿-- Direct dependencies
 create function EchoSounder.DirectDependencies
 (
-   @ObjectId INT
+   @ObjectId int
 )
 returns table
 return (
@@ -18,3 +18,4 @@ return (
 left join sys.columns c on c.object_id = d.referenced_id and c.column_id = d.referenced_minor_id
     where d.referenced_id = @ObjectId);
 
+go

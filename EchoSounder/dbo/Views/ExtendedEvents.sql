@@ -7,70 +7,70 @@ create view EchoSounder.ExtendedEvents as
             file_name as FileName,
             file_offset as FilleOffset,
             timestamp_utc as At
-       from sys.fn_xe_file_target_read_file(N'*.xel', NULL, NULL, NULL);
+       from sys.fn_xe_file_target_read_file(N'*.xel', null, null, null);
 
-GO
+go
 
-EXEC sp_addextendedproperty 
-    @name = N'MS_Description', @value = 'All Extended Events collected',
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'all Extended Events collected',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'Module where event happened',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'ModuleId';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'Package where event happened',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'PackageId';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'Object which fires the event',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'ObjectName';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'Event data (if any) in arbitrary format',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'EventData';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'File name to where event is written',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'FileName';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'Offset of the event in the file name to where event is written',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'FilleOffset';
 
-GO
+go
 
-EXEC sp_addextendedproperty 
+exec sp_addextendedproperty 
     @name = N'MS_Description', @value = 'Time (UTC) when the event is fired',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents',
     @level2type = N'Column', @level2name = 'At';
 
-GO
+go
 

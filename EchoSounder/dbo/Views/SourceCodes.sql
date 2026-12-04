@@ -6,10 +6,10 @@ create view EchoSounder.SourceCodes as
         m.object_id                     ObjectId,
         o.type_desc                     TypeName,
         o.type AS                       TypeId,
-        CAST(NULL AS sysname)           ColumnName,
-        CAST(NULL AS Int)               ColumnId,
-        CAST(NULL AS sysname)           ParentName,
-        CAST(NULL AS Int)               ParentId,
+        cast(null AS sysname)           ColumnName,
+        cast(null AS int)               ColumnId,
+        cast(null AS sysname)           ParentName,
+        cast(null AS int)               ParentId,
         definition                      SourceCode
    from sys.sql_modules m
    join sys.objects o on o.object_id = m.object_id
@@ -33,8 +33,8 @@ create view EchoSounder.SourceCodes as
 
  select OBJECT_SCHEMA_NAME(cc.object_id),
         o.schema_id,
-        CAST(NULL as sysname),
-        CAST(NULL as int),
+        cast(null as sysname),
+        cast(null as int),
         'COMPUTED_COLUMN',
         'CC',
         cc.name,
