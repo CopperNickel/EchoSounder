@@ -12,7 +12,7 @@ create view EchoSounder.ExtendedEvents as
 go
 
 exec sp_addextendedproperty 
-    @name = N'MS_Description', @value = 'all Extended Events collected',
+    @name = N'MS_Description', @value = 'All Extended Events collected',
     @level0type = N'Schema', @level0name = 'EchoSounder',
     @level1type = N'View', @level1name = 'ExtendedEvents';
 

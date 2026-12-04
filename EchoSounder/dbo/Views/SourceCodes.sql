@@ -61,3 +61,98 @@ create view EchoSounder.SourceCodes as
    from sys.check_constraints AS ck;
 
 go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'all source codes of objects',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes';
+
+go 
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Schema where object is defined',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'SchemaName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Schema Id where object is defined',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'SchemaId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Object name',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'ObjectName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Object Id',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'ObjectId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Object type name',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'TypeName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Object type Id',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'TypeId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Column name (if any)',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'ColumnName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Column Id (if any)',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'ColumnId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Parent object name (if any)',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'ParentName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Parent object Id (if any)',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'ParentId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Source code of the object',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'SourceCodes',
+    @level2type = N'Column', @level2name = 'SourceCode';
+
+go

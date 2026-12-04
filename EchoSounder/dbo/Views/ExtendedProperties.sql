@@ -285,4 +285,91 @@
    from sys.extended_properties e
    join sys.partition_schemes s on e.class = 22 AND s.data_space_id = e.major_id;
 
-  go
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'all Extended Properties collected',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Class of the object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'ClassName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Id of the object class which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'ClassId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Name of the schema of the object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'SchemaName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Id of the schema of the object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'SchemaId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Name of the object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'MajorName';
+
+go 
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Id of the object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'MajorId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Name of the sub-object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'MinorName';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Id of the sub-object which has the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'MinorId';
+
+go
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Name of the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'PropertyName';
+
+go 
+
+exec sp_addextendedproperty 
+    @name = N'MS_Description', @value = 'Value of the property',
+    @level0type = N'Schema', @level0name = 'EchoSounder',
+    @level1type = N'View', @level1name = 'ExtendedProperties',
+    @level2type = N'Column', @level2name = 'PropertyValue';
+
+go
