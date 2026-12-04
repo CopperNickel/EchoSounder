@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EchoSounder/EchoSounder.sqlproj">
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>
