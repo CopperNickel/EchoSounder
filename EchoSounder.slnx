@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="EchoSounder/EchoSounder.sqlproj">
+  <Project Path="EchoSounder/EchoSounder.sqlproj" Id="203f9441-d128-4692-9d9b-64ae0a6e6363">
     <Build />
     <Deploy />
   </Project>
