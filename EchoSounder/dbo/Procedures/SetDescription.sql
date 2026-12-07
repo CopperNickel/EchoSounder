@@ -1,4 +1,4 @@
-﻿create procedure dbo.usp_SetDescription
+﻿create procedure EchoSounder.SetDescription
     @value   nvarchar(3750),
     @schema  sysname,
     @object  sysname,
