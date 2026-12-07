@@ -10,7 +10,7 @@
               s.last_logical_reads LastLogicalReads,
               s.last_logical_writes LastLogicalWrites,
               s.last_num_physical_reads LastPhysicalReads,
-              t.encrypted,
+              t.encrypted IsEncrypted,
               Substring(t.text, (s.statement_start_offset / 2) + 1,
                         ((case s.statement_end_offset
                             when -1 then DataLength(t.text)
