@@ -6,7 +6,7 @@
     <Name>EchoSounder</Name>
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectVersion>4.1</ProjectVersion>
-    <ProjectGuid>{203f9441-d128-4692-9d9b-64ae0a6e6363}</ProjectGuid>
+    <ProjectGuid>{ac849832-dc15-263a-a1ab-4c617ff935f3}</ProjectGuid>
     <DSP>Microsoft.Data.Tools.Schema.Sql.Sql170DatabaseSchemaProvider</DSP>
     <OutputType>Database</OutputType>
     <RootPath>
@@ -74,6 +74,7 @@
     <Build Include="dbo\Views\SourceCodes.sql" />
     <Build Include="dbo\Views\ExtendedProperties.sql" />
     <Build Include="dbo\Functions\TableValued\DirectDependencies.sql" />
+    <Build Include="dbo\Views\StatisticsQueries.sql" />
   </ItemGroup>
   <ItemGroup>
     <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\170\SqlSchemas\master.dacpac">
