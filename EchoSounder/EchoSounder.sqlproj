@@ -65,16 +65,15 @@
     <Folder Include="dbo\Views" />
     <Folder Include="dbo\Functions" />
     <Folder Include="dbo\Functions\TableValued" />
+    <Folder Include="dbo\Procedures" />
+    <Folder Include="Uninstall" />
   </ItemGroup>
   <ItemGroup>
-    <Build Include="dbo\Schemas\Schema.sql" />
-    <Build Include="dbo\Views\ExtendedEvents.sql" />
-    <Build Include="dbo\Views\StatisticsTables.sql" />
-    <Build Include="dbo\Views\StatisticsDatabaseFiles.sql" />
-    <Build Include="dbo\Views\SourceCodes.sql" />
-    <Build Include="dbo\Views\ExtendedProperties.sql" />
-    <Build Include="dbo\Functions\TableValued\DirectDependencies.sql" />
-    <Build Include="dbo\Views\StatisticsQueries.sql" />
+    <Build Include="dbo\Schemas\*.sql" />
+    <Build Include="dbo\Views\*.sql" />
+    <Build Include="dbo\Functions\*.sql" />
+    <Build Include="dbo\Functions\TableValued\*.sql" />
+    <Build Include="dbo\procedures\*.sql" />
   </ItemGroup>
   <ItemGroup>
     <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\170\SqlSchemas\master.dacpac">
@@ -82,5 +81,8 @@
       <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
       <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
     </ArtifactReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Uninstall\Uninstall.sql" />
   </ItemGroup>
 </Project>
