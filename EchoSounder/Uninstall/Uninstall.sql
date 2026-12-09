@@ -1,4 +1,12 @@
-﻿declare @schema sysname = N'EchoSounder';
+﻿print N'EchoSounder is uninstalling...';
+
+go
+
+print N'Removing EchoSounder objects...';
+
+go
+
+declare @schema sysname = N'EchoSounder';
 declare @sql nvarchar(max) = N'';
 
 select @sql += N'DROP ' +
@@ -20,3 +28,7 @@ if SCHEMA_ID(@schema) is not null
    exec(N'DROP SCHEMA ' + N'[EchoSounder]');
 
 go
+
+print N'EchoSounder is uninstalled';
+
+go 
